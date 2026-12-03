@@ -74,6 +74,29 @@ Findings:
   `http://127.0.0.1`, which works because the Docker supervisor uses host
   networking.
 
+## What #6049 changes
+
+[#6049](https://github.com/ai-openshell/openshell/issues/6049) proposes a
+gateway mode for per-sandbox SPIFFE identity on Docker, Podman, and MicroVM.
+It would fix some of the gaps above:
+
+- **Stale supervisors.** Here, one entry per sandbox matches any supervisor
+  with that sandbox's label, including one left over from an earlier start.
+  #6049 adds a second, per-launch identity, and the gateway refuses grants from
+  a stopped sandbox or a superseded launch, including cached tokens.
+- **Who does the exchange.** Here, the supervisor exchanges the JWT-SVID
+  itself. In #6049, the gateway verifies the supervisor's session and both
+  JWT-SVIDs, performs the exchange, and returns only the access token.
+- **Other gateways' sandboxes.** `register-sandboxes.sh` matches every
+  OpenShell supervisor on the host, so it also registers sandboxes owned by
+  other local gateways. In #6049, the supervisor container's launch label
+  holds a SPIFFE ID that includes the gateway ID, so a registrar can tell
+  which gateway owns it.
+
+It does not fix registration. #6049 ships no registrar: the operator still
+registers each launch identity, and token grants fail until the entry exists.
+That includes the first-request failure seen here.
+
 ## Run it
 
 Requires Docker, `cargo`, `mise`, `uv`, `jq`, and `openssl`.
