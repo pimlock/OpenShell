@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# PROTOTYPE: throwaway sandbox-identity middleware. Not a security control.
+
+[workspace]
+
+[package]
+name = "prototype-sandbox-identity-middleware"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.95"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+clap = { version = "4.5", features = ["derive", "env"] }
+hex = "0.4"
+# Prototype-only exception to the openshell-crypto rule: it has no HMAC facade.
+hmac = "0.12"
+openshell-core = { path = "../../../crates/openshell-core", default-features = false }
+sha2 = "0.10"
+tokio = { version = "1.43", features = ["macros", "rt-multi-thread"] }
+tokio-stream = "0.1"
+tonic = { version = "0.14", features = ["transport"] }
+
+[[bin]]
+name = "sandbox-identity-middleware"
+path = "src/main.rs"
