@@ -65,6 +65,21 @@ Findings:
   key can mint identity headers, and the timestamp window limits replay only
   to 60 s.
 
+## Follow-ups
+
+- **Merge the middleware and the data API into one service.** The hook would
+  store the sandbox ID and name under a random single-use token with a short
+  TTL and write only `x-openshell-identity-token`. The HTTP handler would look
+  the token up and consume it. This removes the shared HMAC key, so nothing
+  outside the process can mint identity headers, and closes the 60 s replay
+  window. Costs: both halves move to one language (most likely Rust, with axum
+  and tokio-postgres next to the existing hook), and the middleware vouches
+  only for that one service, so another backend would need its own.
+- **Run the services as Docker containers.** Put the data API and Postgres on a
+  shared Docker network and publish ports 18491 and 50061 on the host, so the
+  policy and the gateway's `grpc_endpoint` stay unchanged. The trust model does
+  not change: the key moves from the process environment to `docker inspect`.
+
 ## Run it
 
 Requires Docker, `cargo`, `mise`, `uv`, `jq`, and `openssl`.
