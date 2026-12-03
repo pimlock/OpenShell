@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# PROTOTYPE sandbox policy for the SPIRE sandboxes. Empty on purpose: the
+# attached sbxid-data-api provider profile contributes the data API endpoint.
+# Passed explicitly because the community base image's bundled policy does
+# not activate on this build.
+
+version: 1
+network_policies: {}
