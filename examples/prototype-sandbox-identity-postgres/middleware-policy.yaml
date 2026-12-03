@@ -1,0 +1,29 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# PROTOTYPE sandbox policy: allow curl to reach the data API and run every
+# request to it through the sandbox-identity middleware.
+
+version: 1
+
+network_middlewares:
+  sandbox-identity:
+    name: Sandbox identity stamp
+    middleware: sandbox-identity
+    order: 10
+    on_error: fail_closed
+    endpoints:
+      include:
+        - host.openshell.internal
+
+network_policies:
+  data-api:
+    name: data-api
+    endpoints:
+      - host: host.openshell.internal
+        port: 18490
+        protocol: rest
+        access: read-write
+        enforcement: enforce
+    binaries:
+      - path: /usr/bin/curl

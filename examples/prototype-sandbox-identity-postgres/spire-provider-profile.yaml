@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# PROTOTYPE provider profile: the supervisor presents the sandbox's JWT-SVID to
+# the data API's /token endpoint and injects the returned token as
+# Authorization on requests to the data API. The sandbox never sees it.
+
+id: sbxid-data-api
+display_name: Sandbox identity data API (prototype)
+description: SPIFFE JWT-SVID token grant for the prototype Postgres data API
+category: other
+credentials:
+  - name: data_api_token
+    description: Access token naming this sandbox's SPIFFE ID
+    required: false
+    auth_style: bearer
+    header_name: Authorization
+    token_grant:
+      # Plain http is accepted only for loopback. The Docker supervisor uses
+      # host networking, so this is the host's data API.
+      token_endpoint: http://127.0.0.1:18490/token
+      jwt_svid_audience: sbxid-token-endpoint
+      client_assertion_type: urn:ietf:params:oauth:client-assertion-type:jwt-spiffe
+      scopes: [notes]
+      cache_ttl: "60s"
+endpoints:
+  - host: host.openshell.internal
+    port: 18490
+    protocol: rest
+    access: read-write
+    enforcement: enforce
+binaries:
+  - /usr/bin/curl
