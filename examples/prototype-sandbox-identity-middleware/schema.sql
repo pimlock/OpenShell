@@ -1,4 +1,4 @@
--- PROTOTYPE, wipe me. Scratch schema for the sandbox-identity prototype.
+-- PROTOTYPE, wipe me. Scratch schema for the middleware sandbox-identity prototype.
 --
 -- Every sandbox gets its own Postgres login role, named sbx_<sandbox-id> and
 -- created lazily by the data API. Rows record the role that wrote them, and
@@ -11,7 +11,6 @@ CREATE TABLE sandboxes (
     db_role      text PRIMARY KEY,
     sandbox_id   text NOT NULL UNIQUE,
     sandbox_name text,
-    auth_scheme  text NOT NULL,
     first_seen   timestamptz NOT NULL DEFAULT now(),
     last_seen    timestamptz NOT NULL DEFAULT now()
 );

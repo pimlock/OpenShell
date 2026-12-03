@@ -21,7 +21,7 @@ network_policies:
     name: data-api
     endpoints:
       - host: host.openshell.internal
-        port: 18490
+        port: 18491
         protocol: rest
         access: read-write
         enforcement: enforce
